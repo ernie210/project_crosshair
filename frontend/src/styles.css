@@ -107,6 +107,20 @@ body {
 .status.ok::before { background: var(--good); }
 .status.down::before { background: var(--critical); }
 
+.layout-button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.layout-button:hover { background: var(--grid); color: var(--text-primary); }
+.layout-button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
 /* ---- grid of panels ---- */
 .main { grid-area: main; min-width: 0; min-height: 0; padding: 10px; }
 
@@ -118,6 +132,47 @@ body {
 }
 
 .cell { min-width: 0; min-height: 0; }
+.grid.free-layout {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.cell.floating {
+  position: absolute;
+  min-width: 240px;
+  min-height: 180px;
+  touch-action: none;
+}
+.cell.floating .panel-head {
+  cursor: move;
+  user-select: none;
+}
+.cell.floating:focus-within,
+.cell.floating:hover {
+  filter: drop-shadow(0 5px 12px rgba(0, 0, 0, 0.18));
+}
+.resize-handle {
+  position: absolute;
+  z-index: 12;
+  width: 16px;
+  height: 16px;
+  touch-action: none;
+}
+.resize-handle.nw { top: -3px; left: -3px; cursor: nwse-resize; }
+.resize-handle.ne { top: -3px; right: -3px; cursor: nesw-resize; }
+.resize-handle.sw { bottom: -3px; left: -3px; cursor: nesw-resize; }
+.resize-handle.se { bottom: -3px; right: -3px; cursor: nwse-resize; }
+.resize-handle::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+}
+.resize-handle.nw::after { top: 3px; left: 3px; border-top: 2px solid; border-left: 2px solid; }
+.resize-handle.ne::after { top: 3px; right: 3px; border-top: 2px solid; border-right: 2px solid; }
+.resize-handle.sw::after { bottom: 3px; left: 3px; border-bottom: 2px solid; border-left: 2px solid; }
+.resize-handle.se::after { bottom: 3px; right: 3px; border-bottom: 2px solid; border-right: 2px solid; }
 
 .panel {
   display: flex;

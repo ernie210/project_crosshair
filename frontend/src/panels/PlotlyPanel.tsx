@@ -100,9 +100,19 @@ export default function PlotlyPanel({ panel }: { panel: Panel }) {
       // on every replot, zoom, pan, and resize.
       plot.removeAllListeners?.("plotly_afterplot");
       plot.on("plotly_afterplot", () => emitLayout(panel.id));
-      const resize = new ResizeObserver(() => emitLayout(panel.id));
+      let resizeFrame: number | undefined;
+      const resize = new ResizeObserver(() => {
+        window.cancelAnimationFrame(resizeFrame);
+        resizeFrame = window.requestAnimationFrame(() => {
+          Plotly.Plots.resize(node);
+          emitLayout(panel.id);
+        });
+      });
       resize.observe(node);
-      cleanupResize = () => resize.disconnect();
+      cleanupResize = () => {
+        window.cancelAnimationFrame(resizeFrame);
+        resize.disconnect();
+      };
       emitLayout(panel.id);
 
       plot.on("plotly_relayout", (ev: any) => {
